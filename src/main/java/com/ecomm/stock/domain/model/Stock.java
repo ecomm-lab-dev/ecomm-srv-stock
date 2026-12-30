@@ -24,13 +24,13 @@ public class Stock {
 
     private final List<StockMovementLedger> pendingMovements = new ArrayList<>();
 
-    public static Stock of(UUID productId, String sku) {
+    public static Stock of(String productId, String sku) {
         if (productId == null || sku == null || sku.isBlank()) {
             throw new IllegalArgumentException("Product ID and SKU are required");
         }
         return Stock.builder()
                 .id(UUID.randomUUID())
-                .productId(productId)
+                .productId(UUID.fromString(productId))
                 .sku(sku)
                 .quantity(0)
                 .reservedQuantity(0)
